@@ -1,8 +1,8 @@
 #ifndef DISTRHO_PLUGIN_INFO_H_INCLUDED
 #define DISTRHO_PLUGIN_INFO_H_INCLUDED
 
-#define DISTRHO_PLUGIN_BRAND   "Kick9"
-#define DISTRHO_PLUGIN_NAME    "Kick9"
+#define DISTRHO_PLUGIN_BRAND   "KICK"
+#define DISTRHO_PLUGIN_NAME    "KICK"
 #define DISTRHO_PLUGIN_URI     "urn:kick9:sampler"
 #define DISTRHO_PLUGIN_CLAP_ID "kick9.sampler"
 

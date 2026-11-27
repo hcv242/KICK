@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates Kick9.amxd: a Max for Live instrument that hosts the Kick9 VST3 (vst~)
+"""Generates KICK.amxd: a Max for Live instrument that hosts the KICK VST3 (vst~)
 and provides its own panel UI. Every control is a Live parameter (automatable, saved with the set);
 values are converted to the plugin's normalized 0..1 range (matching the VST3 knob tapers).
 
@@ -7,8 +7,8 @@ Usage: python3 m4l/make_amxd.py [output.amxd]
 """
 import json, struct, sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "Kick9.amxd"
-PLUGIN = "Kick9.vst3"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "KICK.amxd"
+PLUGIN = "KICK.vst3"
 
 # ------------------------------------------------------------------ palette (RGBA 0..1)
 def hexc(h, a=1.0):
@@ -104,9 +104,9 @@ DEL = newobj("delay 300", 20, 790, 70, ins=2, outs=1, outtype=["bang"])
 TRIG = newobj("t b b", 20, 820, 50, ins=1, outs=2, outtype=["bang", "bang"])
 # Windows: vst~ may not find "Kick9.vst3" by name, so if the plugin exists in the standard Windows
 # VST3 folder, load it from there by full path (on a Mac the file isn't found and nothing happens)
-WIN_VST3 = "C:/Program Files/Common Files/VST3/Kick9.vst3"
+WIN_VST3 = "C:/Program Files/Common Files/VST3/KICK.vst3"
 LOADSEQ = newobj("t b b", 200, 760, 50, ins=1, outs=2, outtype=["bang", "bang"])
-WINCHK = message('symbol "%s/Contents/x86_64-win/Kick9.vst3"' % WIN_VST3, 200, 790, 420)
+WINCHK = message('symbol "%s/Contents/x86_64-win/KICK.vst3"' % WIN_VST3, 200, 790, 420)
 FDATE = newobj("filedate", 200, 820, 60, ins=1, outs=1)
 WINPLUG = message('plug "%s"' % WIN_VST3, 200, 850, 360)
 connect(THIS, 0, LOADSEQ, 0)

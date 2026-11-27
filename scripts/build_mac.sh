@@ -1,5 +1,5 @@
 #!/bin/bash
-# Kick9 - compila o VST3 para macOS e instala-o em ~/Library/Audio/Plug-Ins/VST3
+# KICK - compila o VST3 para macOS e instala-o em ~/Library/Audio/Plug-Ins/VST3
 set -e
 cd "$(dirname "$0")"
 
@@ -43,7 +43,7 @@ echo ">> SDK: $SDKROOT $EXTRA"
 
 echo ">> A descompactar..."
 rm -rf Kick9
-unzip -q Kick9-source.zip
+unzip -q KICK-source.zip
 cd Kick9
 
 echo ">> A compilar (descarrega o DPF na primeira vez)..."
@@ -51,14 +51,14 @@ export CFLAGS="-isysroot $SDKROOT"
 export CXXFLAGS="-isysroot $SDKROOT $EXTRA"
 export LDFLAGS="-isysroot $SDKROOT"
 make -j"$(sysctl -n hw.logicalcpu)" 2>&1 | grep -v "pkg-config: command not found" || true
-[ -d bin/Kick9.vst3 ] || { echo ">> Falhou a compilação. Cola as linhas acima no chat."; exit 1; }
+[ -d bin/KICK.vst3 ] || { echo ">> Falhou a compilação. Cola as linhas acima no chat."; exit 1; }
 
 echo ">> A assinar (ad-hoc) e instalar..."
-codesign --force --deep -s - bin/Kick9.vst3
+codesign --force --deep -s - bin/KICK.vst3
 mkdir -p ~/Library/Audio/Plug-Ins/VST3
-rm -rf ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3
-cp -R bin/Kick9.vst3 ~/Library/Audio/Plug-Ins/VST3/
+rm -rf ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3 ~/Library/Audio/Plug-Ins/VST3/KICK.vst3   # Kick9 = old name of KICK
+cp -R bin/KICK.vst3 ~/Library/Audio/Plug-Ins/VST3/
 
 echo ""
-echo ">> Feito: ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3"
+echo ">> Feito: ~/Library/Audio/Plug-Ins/VST3/KICK.vst3"
 echo ">> Faz um rescan de plugins na tua DAW."

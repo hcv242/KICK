@@ -1,5 +1,5 @@
 #!/usr/bin/make -f
-NAME = Kick9
+NAME = KICK
 FILES_DSP = Kick9Plugin.cpp
 DPF_PATH ?= ../../dpf
 DPF_TARGET_DIR = ../../bin

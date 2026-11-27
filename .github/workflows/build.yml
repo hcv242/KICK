@@ -9,7 +9,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y build-essential python3 git
       - run: make -j4
       - uses: actions/upload-artifact@v4
-        with: { name: Kick9-linux-x64, path: bin/ }
+        with: { name: KICK-linux-x64, path: bin/ }
 
   macos:
     runs-on: macos-14
@@ -21,9 +21,9 @@ jobs:
           export CXXFLAGS="$CFLAGS"
           export LDFLAGS="-arch x86_64 -arch arm64 -mmacosx-version-min=10.13"
           make -j4
-          codesign --force --deep -s - bin/Kick9.vst3 bin/Kick9.clap bin/Kick9.vst
+          codesign --force --deep -s - bin/KICK.vst3 bin/KICK.clap bin/KICK.vst
       - uses: actions/upload-artifact@v4
-        with: { name: Kick9-macos-universal, path: bin/ }
+        with: { name: KICK-macos-universal, path: bin/ }
 
   windows:
     runs-on: windows-2022
@@ -37,4 +37,4 @@ jobs:
           install: make git mingw-w64-x86_64-gcc mingw-w64-x86_64-python
       - run: make -j4
       - uses: actions/upload-artifact@v4
-        with: { name: Kick9-windows-x64, path: bin/ }
+        with: { name: KICK-windows-x64, path: bin/ }

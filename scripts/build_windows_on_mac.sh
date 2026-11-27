@@ -1,5 +1,5 @@
 #!/bin/bash
-# Kick9: build the WINDOWS VST3 on this Mac (cross-compile with MinGW-w64 from Homebrew)
+# KICK: build the WINDOWS VST3 on this Mac (cross-compile with MinGW-w64 from Homebrew)
 # usage:  bash ~/tmp/build_windows_on_mac.sh
 set -e
 
@@ -12,19 +12,19 @@ if ! command -v x86_64-w64-mingw32-g++ >/dev/null 2>&1; then
   brew install mingw-w64
 fi
 
-WORK="$HOME/tmp/Kick9-win"
+WORK="$HOME/tmp/KICK-win"
 rm -rf "$WORK"
 mkdir -p "$WORK"
 cd "$WORK"
-unzip -q "$HOME/tmp/Kick9-windows.zip"
+unzip -q "$HOME/tmp/KICK-windows.zip"
 cd kick9
 
 make -C plugins/Kick9 vst3 -j4 \
   CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ AR=x86_64-w64-mingw32-ar
 
 cd bin
-rm -f "$HOME/tmp/Kick9-vst3-windows.zip"
-zip -qr "$HOME/tmp/Kick9-vst3-windows.zip" Kick9.vst3
+rm -f "$HOME/tmp/KICK-vst3-windows.zip"
+zip -qr "$HOME/tmp/KICK-vst3-windows.zip" KICK.vst3
 echo
-echo "OK: $HOME/tmp/Kick9-vst3-windows.zip"
-echo "On the Windows PC: unzip it and copy the Kick9.vst3 folder to C:\\Program Files\\Common Files\\VST3\\"
+echo "OK: $HOME/tmp/KICK-vst3-windows.zip"
+echo "On the Windows PC: unzip it and copy the KICK.vst3 folder (and delete the old Kick9.vst3 there) to C:\\Program Files\\Common Files\\VST3\\"

@@ -1,4 +1,4 @@
-# Kick9
+# KICK
 
 Sampler de kicks com 9 kicks e 8 transientes embebidos no próprio plugin (não há ficheiros externos para perder).
 Feito com o [DPF](https://github.com/DISTRHO/DPF), por isso é leve: um único `.cpp` de invólucro + um header de DSP.
@@ -22,25 +22,17 @@ e é decimado com um FIR de 127 coeficientes (Kaiser). Latência: ~15 samples (0
 
 `Drive Type`: Tanh, Diode, Tube, Tape, Fuzz, Screamer, Transformer, Hard Clip, Fold, Rectify.
 
-## Bell (EQ) — "MUD"
-Um filtro de pico (RBJ) no fim da cadeia, fixo em 300 Hz / Q 1, só para cortar: `Bell Gain` (−24…0 dB, 0 = desligado).
-Serve para tirar a "lama" que a distorção cria.
-
-## Device Max for Live
-`m4l/Kick9.amxd` (gerado por `m4l/make_amxd.py`) carrega o `Kick9.vst3` e mostra o painel completo.
-No Windows procura o plugin em `C:\Program Files\Common Files\VST3\` se o Max ainda não o tiver encontrado.
-
-## Compilar
-- macOS: `scripts/build_mac.sh`
-- Windows (MinGW-w64, Git Bash/MSYS2): `scripts/build_windows.sh`
-- Windows a partir do Mac (Homebrew mingw-w64): `scripts/build_windows_on_mac.sh`
+## Bell (EQ)
+Um filtro de pico (RBJ) no fim da cadeia, depois do filtro e do drive: `Bell Freq` (20 Hz–20 kHz),
+`Bell Gain` (−24…+12 dB, 0 = desligado) e `Bell Q` (0,3–10). Serve para tirar a "lama" que a distorção cria
+(ex.: 250–400 Hz, −6 a −12 dB, Q ≈ 1–2).
 
 ## Afinação
 
 Todos os kicks estão em **G**. Medi-os: rondam os 48–49 Hz, ou seja **G1 = nota MIDI 31**
 (com C4 = 60; no Ableton aparece como G0, no FL Studio como G2).
 Com `Pitch Key Track` ligado, a nota 31 toca o sample original e as outras notas transpõem.
-Com ele desligado, o Kick9 toca sempre em G e **só responde à nota MIDI 60** (C3 no Live), a nota que um pad do Drum Rack envia ao instrumento.
+Com ele desligado, o KICK toca sempre em G e **só responde à nota escolhida na caixa ao lado do KEY** (por defeito MIDI 60 = C3 no Live, a nota que um pad do Drum Rack envia).
 
 ## Parâmetros
 
@@ -87,7 +79,7 @@ Os envelopes são one-shot: sobem de 0 a 1 no attack e descem de 1 a 0 no decay.
 
 ## Presets (.fxp / .vstpreset)
 Os samples estão compilados dentro do binário, por isso um preset só guarda os valores dos parâmetros e funciona em qualquer máquina.
-No VST3 o formato de preset é `.vstpreset`. O `.fxp` pertence ao VST2, que também é gerado (`Kick9.vst` / `.dll`).
+No VST3 o formato de preset é `.vstpreset`. O `.fxp` pertence ao VST2, que também é gerado (`KICK.vst` / `.dll`).
 
 ## Compilar
 
@@ -99,17 +91,17 @@ make test     # gera WAVs de teste em build/renders (sem precisar de DAW)
 ```
 
 * **Linux**: `sudo apt install build-essential git python3`, depois `make`.
-  Copia `bin/Kick9.vst3` para `~/.vst3/`.
+  Copia `bin/KICK.vst3` para `~/.vst3/`.
 * **macOS**: instala as Xcode Command Line Tools (`xcode-select --install`), depois `make`.
-  Copia `bin/Kick9.vst3` para `~/Library/Audio/Plug-Ins/VST3/`.
+  Copia `bin/KICK.vst3` para `~/Library/Audio/Plug-Ins/VST3/`.
 * **Windows**: instala o [MSYS2](https://www.msys2.org/), abre o terminal **MINGW64** e corre
   `pacman -S make git mingw-w64-x86_64-gcc mingw-w64-x86_64-python`, depois `make`.
-  Copia `bin/Kick9.vst3` para `C:\Program Files\Common Files\VST3\`.
+  Copia `bin/KICK.vst3` para `C:\Program Files\Common Files\VST3\`.
 
 **Sem instalar nada:** se puseres esta pasta num repositório do GitHub, o workflow em `.github/workflows/build.yml`
 compila automaticamente para Windows, macOS (Intel + Apple Silicon) e Linux.
 Os ficheiros aparecem no separador *Actions*, em *Artifacts*.
-No macOS, um plugin descarregado assim pode precisar de `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3`.
+No macOS, um plugin descarregado assim pode precisar de `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/KICK.vst3`.
 
 ## Trocar ou adicionar samples
 Põe os WAVs em `samples/` com os nomes `KICK_*.wav` e `TRANSIENT_*.wav` e corre `make`.

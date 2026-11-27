@@ -1,5 +1,5 @@
 #!/bin/bash
-# Kick9 - Windows build (run in Git Bash or the MSYS2 "MinGW x64" shell)
+# KICK - Windows build (run in Git Bash or the MSYS2 "MinGW x64" shell)
 set -e
 cd "$(dirname "$0")/kick9"
 
@@ -17,9 +17,10 @@ esac
 
 DEST="/c/Program Files/Common Files/VST3"
 echo
-if cp -r bin/Kick9.vst3 "$DEST/" 2>/dev/null; then
-  echo "OK: instalado em C:\\Program Files\\Common Files\\VST3\\Kick9.vst3"
+rm -rf "$DEST/Kick9.vst3" 2>/dev/null || true   # old name of KICK
+if cp -r bin/KICK.vst3 "$DEST/" 2>/dev/null; then
+  echo "OK: instalado em C:\\Program Files\\Common Files\\VST3\\KICK.vst3"
 else
-  echo "Compilado em: $(pwd -W 2>/dev/null || pwd)/bin/Kick9.vst3"
+  echo "Compilado em: $(pwd -W 2>/dev/null || pwd)/bin/KICK.vst3"
   echo "Copia essa pasta para C:\\Program Files\\Common Files\\VST3\\ (precisa de permissao de administrador)"
 fi
