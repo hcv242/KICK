@@ -1,0 +1,25 @@
+#ifndef DISTRHO_PLUGIN_INFO_H_INCLUDED
+#define DISTRHO_PLUGIN_INFO_H_INCLUDED
+
+#define DISTRHO_PLUGIN_BRAND   "Kick9"
+#define DISTRHO_PLUGIN_NAME    "Kick9"
+#define DISTRHO_PLUGIN_URI     "urn:kick9:sampler"
+#define DISTRHO_PLUGIN_CLAP_ID "kick9.sampler"
+
+#define DISTRHO_PLUGIN_BRAND_ID  Kck9
+#define DISTRHO_PLUGIN_UNIQUE_ID K9sm
+
+#define DISTRHO_PLUGIN_HAS_UI          0
+#define DISTRHO_PLUGIN_IS_RT_SAFE      1
+#define DISTRHO_PLUGIN_IS_SYNTH        1
+#define DISTRHO_PLUGIN_NUM_INPUTS      0
+#define DISTRHO_PLUGIN_NUM_OUTPUTS     2
+#define DISTRHO_PLUGIN_WANT_MIDI_INPUT 1
+#define DISTRHO_PLUGIN_WANT_PROGRAMS   0
+#define DISTRHO_PLUGIN_WANT_STATE      0
+
+#define DISTRHO_PLUGIN_VST3_CATEGORIES "Instrument|Drum"
+#define DISTRHO_PLUGIN_CLAP_FEATURES   "instrument", "drum-machine", "sampler", "mono"
+#define DISTRHO_PLUGIN_LV2_CATEGORY    "lv2:InstrumentPlugin"
+
+#endif
