@@ -105,11 +105,11 @@ No macOS, um plugin descarregado assim pode precisar de `xattr -dr com.apple.qua
 
 ## Trocar ou adicionar samples
 Põe os WAVs em `samples/` com os nomes `KICK_*.wav` e `TRANSIENT_*.wav` e corre `make`.
-O header `plugins/Kick9/EmbeddedSamples.hpp` é gerado de novo. Os samples são reamostrados para a taxa do projecto em tempo real, por isso podes usar qualquer sample rate.
+O header `plugins/KICK/EmbeddedSamples.hpp` é gerado de novo. Os samples são reamostrados para a taxa do projecto em tempo real, por isso podes usar qualquer sample rate.
 
 ## Ficheiros
-* `plugins/Kick9/Kick9DSP.hpp`: todo o áudio (envelopes, filtros, drive, voices). Não depende do DPF.
-* `plugins/Kick9/Kick9Plugin.cpp`: invólucro DPF (parâmetros e MIDI).
+* `plugins/KICK/KickDSP.hpp`: todo o áudio (envelopes, filtros, drive, voices). Não depende do DPF.
+* `plugins/KICK/KickPlugin.cpp`: invólucro DPF (parâmetros e MIDI).
 * `tools/patch_dpf.py`: pequeno patch ao DPF que dá curva logarítmica/exponencial aos knobs (o DPF não o faz em VST3).
 * `tools/wav2header.py`: converte os WAVs num header C++.
 * `tools/render_test.cpp`: renderização offline para testes.

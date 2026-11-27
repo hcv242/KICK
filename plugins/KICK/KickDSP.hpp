@@ -1,4 +1,4 @@
-// Kick9 - DSP engine (framework independent)
+// KICK - DSP engine (framework independent)
 #pragma once
 
 #include <cmath>
@@ -7,7 +7,7 @@
 #include <algorithm>
 #include "EmbeddedSamples.hpp"
 
-namespace k9 {
+namespace kick {
 
 static constexpr double kPi = 3.14159265358979323846;
 static constexpr int kRootNote = 31;   // G1 (49 Hz) with C4 = 60. All kicks are tuned to G.
@@ -761,4 +761,4 @@ private:
     float sKick = 1, sTrans = 0, sOut = 1, sCut = 14, sRes = 0, sDrive = 0, sFDrive = 0, sTone = 0;
 };
 
-} // namespace k9
+} // namespace kick

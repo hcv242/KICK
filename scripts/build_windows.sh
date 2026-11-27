@@ -1,7 +1,7 @@
 #!/bin/bash
 # KICK - Windows build (run in Git Bash or the MSYS2 "MinGW x64" shell)
 set -e
-cd "$(dirname "$0")/kick9"
+cd "$(dirname "$0")/KICK"
 
 MAKE=$(command -v mingw32-make || command -v make || true)
 if [ -z "$MAKE" ]; then echo "ERRO: nao encontrei mingw32-make nem make (o MinGW esta no PATH?)"; exit 1; fi
@@ -13,11 +13,11 @@ case "$(g++ -dumpmachine)" in
   *) echo "ERRO: preciso do MinGW-w64 de 64 bits (x86_64)"; exit 1 ;;
 esac
 
-"$MAKE" -C plugins/Kick9 vst3 -j4
+"$MAKE" -C plugins/KICK vst3 -j4
 
 DEST="/c/Program Files/Common Files/VST3"
 echo
-rm -rf "$DEST/Kick9.vst3" 2>/dev/null || true   # old name of KICK
+rm -rf "$DEST/Kick9.vst3" 2>/dev/null || true   # Kick9.vst3 = old name, removed so it does not clash
 if cp -r bin/KICK.vst3 "$DEST/" 2>/dev/null; then
   echo "OK: instalado em C:\\Program Files\\Common Files\\VST3\\KICK.vst3"
 else

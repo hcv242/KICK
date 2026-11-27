@@ -3,9 +3,10 @@
 
 #define DISTRHO_PLUGIN_BRAND   "KICK"
 #define DISTRHO_PLUGIN_NAME    "KICK"
-#define DISTRHO_PLUGIN_URI     "urn:kick9:sampler"
-#define DISTRHO_PLUGIN_CLAP_ID "kick9.sampler"
+#define DISTRHO_PLUGIN_URI     "urn:kick:sampler"
+#define DISTRHO_PLUGIN_CLAP_ID "kick.sampler"
 
+// permanent plugin IDs (VST3/VST2): never change them, or hosts treat it as a different plugin
 #define DISTRHO_PLUGIN_BRAND_ID  Kck9
 #define DISTRHO_PLUGIN_UNIQUE_ID K9sm
 

@@ -5,7 +5,7 @@ Usage: python3 patch_dpf.py path/to/DPF"""
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]) / "distrho" / "DistrhoDetails.hpp"
 s = p.read_text()
-if "KICK9_TAPER_PATCH" in s:
+if "KICK_TAPER_PATCH" in s:
     print("already patched"); sys.exit(0)
 
 s = s.replace("""    float max;
@@ -18,7 +18,7 @@ s = s.replace("""    float max;
           min(0.0f),
           max(1.0f) {}""", """    float max;
 
-    // KICK9_TAPER_PATCH: 0 = linear, 1 = logarithmic (min must be > 0), >1 = power curve exponent,
+    // KICK_TAPER_PATCH: 0 = linear, 1 = logarithmic (min must be > 0), >1 = power curve exponent,
     //                    <0 = amplitude (value in dB, knob linear in gain: half way = -6 dB)
     float taper;
 
@@ -39,7 +39,7 @@ s = s.replace("""        : def(df),
 
 start = s.index("   /**\n      Get a value normalized to 0.0<->1.0.\n")
 end = s.index("};", s.index("double getUnnormalizedValue(const double value)"))
-new = r'''   // KICK9_TAPER_PATCH helpers
+new = r'''   // KICK_TAPER_PATCH helpers
     double toNorm(const double value) const noexcept
     {
         double n;

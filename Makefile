@@ -1,9 +1,9 @@
 #!/usr/bin/make -f
-# Kick9 top-level Makefile
-all: dpf/Makefile.plugins.mk plugins/Kick9/EmbeddedSamples.hpp
-	$(MAKE) -C plugins/Kick9
+# KICK top-level Makefile
+all: dpf/Makefile.plugins.mk plugins/KICK/EmbeddedSamples.hpp
+	$(MAKE) -C plugins/KICK
 
-plugins/Kick9/EmbeddedSamples.hpp: $(wildcard samples/*.wav) tools/wav2header.py
+plugins/KICK/EmbeddedSamples.hpp: $(wildcard samples/*.wav) tools/wav2header.py
 	python3 tools/wav2header.py samples $@
 
 dpf/Makefile.plugins.mk:
@@ -16,7 +16,7 @@ test:
 	./build/render_test build/renders
 
 clean:
-	$(MAKE) -C plugins/Kick9 clean
+	$(MAKE) -C plugins/KICK clean
 	rm -rf bin build
 
 .PHONY: all test clean

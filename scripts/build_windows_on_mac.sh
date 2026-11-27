@@ -17,9 +17,9 @@ rm -rf "$WORK"
 mkdir -p "$WORK"
 cd "$WORK"
 unzip -q "$HOME/tmp/KICK-windows.zip"
-cd kick9
+cd KICK
 
-make -C plugins/Kick9 vst3 -j4 \
+make -C plugins/KICK vst3 -j4 \
   CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ AR=x86_64-w64-mingw32-ar
 
 cd bin

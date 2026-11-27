@@ -33,7 +33,7 @@ NOFOCUS  = [0.0, 0.0, 0.0, 0.0]     # no focus frame when a control is clicked
 
 FONT = "Ableton Sans Bold"
 
-# ------------------------------------------------------------------ Kick9 parameters
+# ------------------------------------------------------------------ KICK parameters
 # name (must match the VST3 parameter name), min, max, default, taper (0 lin, 1 log, >1 pow), kind, extra
 KICKS = ["KICK 00", "KICK 01", "KICK 02", "KICK 03", "KICK 04", "KICK 05", "KICK 06", "KICK 07", "KICK 08"]
 TRANS = ["TR 01", "TR 02", "TR 03", "TR 04", "TR 05", "TR 06", "TR 07", "TR 08"]
@@ -102,7 +102,7 @@ connect(MEVT, 0, VST, 0)
 THIS = newobj("live.thisdevice", 20, 760, 100, ins=1, outs=3, outtype=["bang", "int", "int"])
 DEL = newobj("delay 300", 20, 790, 70, ins=2, outs=1, outtype=["bang"])
 TRIG = newobj("t b b", 20, 820, 50, ins=1, outs=2, outtype=["bang", "bang"])
-# Windows: vst~ may not find "Kick9.vst3" by name, so if the plugin exists in the standard Windows
+# Windows: vst~ may not find "KICK.vst3" by name, so if the plugin exists in the standard Windows
 # VST3 folder, load it from there by full path (on a Mac the file isn't found and nothing happens)
 WIN_VST3 = "C:/Program Files/Common Files/VST3/KICK.vst3"
 LOADSEQ = newobj("t b b", 200, 760, 50, ins=1, outs=2, outtype=["bang", "bang"])
@@ -654,7 +654,8 @@ patcher = {
         "statusbarvisible": 2, "toolbarvisible": 1, "lefttoolbarpinned": 0, "toptoolbarpinned": 0,
         "righttoolbarpinned": 0, "bottomtoolbarpinned": 0, "toolbars_unpinned_last_save": 0,
         "tallnewobj": 0, "boxanimatetime": 200, "enablehscroll": 1, "enablevscroll": 1,
-        "devicewidth": float(COLLAPSED_W),   # opens collapsed; live.thisdevice setwidth widens it when ENV is open "description": "Kick9 sampler (hosts Kick9.vst3)",
+        "devicewidth": float(COLLAPSED_W),   # opens collapsed; live.thisdevice setwidth widens it when ENV is open
+        "description": "KICK sampler (hosts KICK.vst3)",
         "digest": "", "tags": "", "style": "", "subpatcher_template": "",
         "assistshowspatchername": 0,
         "boxes": list(reversed(boxes)), "lines": lines,

@@ -1,25 +1,25 @@
 #include <cstdio>
-// Kick9 - DPF plugin wrapper
+// KICK - DPF plugin wrapper
 #include "DistrhoPlugin.hpp"
 #include "extra/ScopedDenormalDisable.hpp"
-#include "Kick9DSP.hpp"
+#include "KickDSP.hpp"
 
 START_NAMESPACE_DISTRHO
 
-using namespace k9;
+using namespace kick;
 
-class Kick9Plugin : public Plugin
+class KickPlugin : public Plugin
 {
 public:
-    Kick9Plugin() : Plugin(kParamCount, 0, 0)
+    KickPlugin() : Plugin(kParamCount, 0, 0)
     {
         fEngine.setSampleRate(getSampleRate());
     }
 
 protected:
-    const char* getLabel() const override       { return "Kick9"; }
+    const char* getLabel() const override       { return "KICK"; }
     const char* getDescription() const override { return "Kick sampler: 9 embedded kicks + transients, amp/filter/pitch envelopes, multimode filter, tanh drive."; }
-    const char* getMaker() const override       { return "Kick9"; }
+    const char* getMaker() const override       { return "KICK"; }
     const char* getLicense() const override     { return "ISC"; }
     uint32_t getVersion() const override        { return d_version(1, 0, 0); }
 
@@ -113,9 +113,9 @@ protected:
 
 private:
     Engine fEngine;
-    DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Kick9Plugin)
+    DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(KickPlugin)
 };
 
-Plugin* createPlugin() { return new Kick9Plugin(); }
+Plugin* createPlugin() { return new KickPlugin(); }
 
 END_NAMESPACE_DISTRHO

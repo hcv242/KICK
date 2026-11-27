@@ -1,11 +1,11 @@
 // Offline test: renders the engine with several settings into WAV files and prints stats.
 // Build: g++ -O2 -std=c++17 tools/render_test.cpp -o render_test && ./render_test out_dir
-#include "../plugins/Kick9/Kick9DSP.hpp"
+#include "../plugins/KICK/KickDSP.hpp"
 #include <cstdio>
 #include <vector>
 #include <string>
 #include <utility>
-using namespace k9;
+using namespace kick;
 
 static void writeWav(const std::string& path, const std::vector<float>& x, int sr)
 {

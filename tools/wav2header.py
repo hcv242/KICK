@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converts the WAVs in samples/ into a C++ header so they are compiled into the plugin binary.
-Usage: python3 tools/wav2header.py samples plugins/Kick9/EmbeddedSamples.hpp"""
+Usage: python3 tools/wav2header.py samples plugins/KICK/EmbeddedSamples.hpp"""
 import sys, wave, struct, glob, os
 
 def load(path):

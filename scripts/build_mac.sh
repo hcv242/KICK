@@ -11,13 +11,13 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 
 # Procura um SDK do macOS com os headers de C++ completos (evita "'cstdarg' file not found")
-printf '#include <cstdarg>\n#include <cmath>\n#include <algorithm>\nint main(){return 0;}\n' > /tmp/k9_cc_test.cpp
+printf '#include <cstdarg>\n#include <cmath>\n#include <algorithm>\nint main(){return 0;}\n' > /tmp/kick_cc_test.cpp
 SDKROOT=""
 CANDIDATES="$(xcrun --sdk macosx --show-sdk-path 2>/dev/null || true) $(ls -d /Library/Developer/CommandLineTools/SDKs/MacOSX*.sdk /Applications/Xcode*.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.sdk 2>/dev/null | sort -rV)"
 for S in $CANDIDATES; do
     [ -d "$S" ] || continue
     for STD in "" "-stdlib=libc++"; do
-        if clang++ -std=c++17 $STD -isysroot "$S" /tmp/k9_cc_test.cpp -o /tmp/k9_cc_test 2>/tmp/k9_cc_test.log; then
+        if clang++ -std=c++17 $STD -isysroot "$S" /tmp/kick_cc_test.cpp -o /tmp/kick_cc_test 2>/tmp/kick_cc_test.log; then
             SDKROOT="$S"; EXTRA="$STD"; break 2
         fi
     done
@@ -42,9 +42,9 @@ export SDKROOT
 echo ">> SDK: $SDKROOT $EXTRA"
 
 echo ">> A descompactar..."
-rm -rf Kick9
+rm -rf KICK
 unzip -q KICK-source.zip
-cd Kick9
+cd KICK
 
 echo ">> A compilar (descarrega o DPF na primeira vez)..."
 export CFLAGS="-isysroot $SDKROOT"
@@ -56,7 +56,7 @@ make -j"$(sysctl -n hw.logicalcpu)" 2>&1 | grep -v "pkg-config: command not foun
 echo ">> A assinar (ad-hoc) e instalar..."
 codesign --force --deep -s - bin/KICK.vst3
 mkdir -p ~/Library/Audio/Plug-Ins/VST3
-rm -rf ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3 ~/Library/Audio/Plug-Ins/VST3/KICK.vst3   # Kick9 = old name of KICK
+rm -rf ~/Library/Audio/Plug-Ins/VST3/Kick9.vst3 ~/Library/Audio/Plug-Ins/VST3/KICK.vst3   # Kick9.vst3 = old name, removed so it does not clash
 cp -R bin/KICK.vst3 ~/Library/Audio/Plug-Ins/VST3/
 
 echo ""
