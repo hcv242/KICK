@@ -416,8 +416,8 @@ def vletters(text, bx, by, bh, keep=False):
 
 def phase_button(vst_name, short, bx, by):
     # measured in Live: title caps span y 11.0..22.4; live.text draws its box ~1.5 px inside its rect
-    toggle(vst_name, short, "", 0, [bx, 9.5, 18, 15.5], size=9.0, oncolor=hexc("E5483A"), ontext=hexc("FFFFFF"), offcolor=LOGO)
-    label("Ø", [bx, 9.75, 18, 13], size=9.0, color=TITLE)
+    toggle(vst_name, short, "", 0, [bx, 7.5, 18, 15.5], size=9.0, oncolor=hexc("E5483A"), ontext=hexc("FFFFFF"), offcolor=LOGO)
+    label("Ø", [bx, 7.75, 18, 13], size=9.0, color=TITLE)
 
 # ------------------------------------------------------------------ layout
 H = 169
@@ -428,7 +428,7 @@ STEP = 41
 def section(title, x, w):
     panel([x, TOP, w, PANEL_H], BODY, border=2, bordercolor=BORDER, rounded=4)
     panel([x + 2, TOP + 2, w - 4, HEAD_H], HEADER)
-    label(title, [x + 6, TOP + 3, w - 10, HEAD_H + 2], size=15.0, color=TITLE, just=0)
+    label(title, [x + 6, TOP + 1, w - 10, HEAD_H + 2], size=15.0, color=TITLE, just=0)
 
 def knob_at(x, y, name, short, mn, mx, init, taper, caption, unitstyle, units=None, exponent=1.0, size=K, vrange=None, capsize=8.5):
     knob(name, short, mn, mx, init, taper, [x, y, size, size + 13], unitstyle, units, exponent, vrange=vrange)   # value text ~4 px under the disc   # taller box: value text sits below the disc
