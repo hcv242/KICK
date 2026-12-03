@@ -77,9 +77,35 @@ Os envelopes são one-shot: sobem de 0 a 1 no attack e descem de 1 a 0 no decay.
   Em 24 dB o loop fica mais escuro. Experimenta cutoff = 98 ou 196 Hz (múltiplos de G).
 * **Formant**: três formantes (vogais A-E-I-O-U). O cutoff (e o envelope) movem a vogal; a ressonância aperta os formantes.
 
-## Presets (.fxp / .vstpreset)
-Os samples estão compilados dentro do binário, por isso um preset só guarda os valores dos parâmetros e funciona em qualquer máquina.
-No VST3 o formato de preset é `.vstpreset`. O `.fxp` pertence ao VST2, que também é gerado (`KICK.vst` / `.dll`).
+## Presets: 32 slots e Program Change
+O KICK tem **32 slots de preset guardados dentro dele** (no device e no plugin). Todos começam com o som por defeito;
+guarda o som actual em qualquer slot. Um **Program Change MIDI 0–31 chama o slot 1–32**, por isso um sequenciador
+(ou o Pgm de um clip) pode mudar de som. Program Changes acima de 31 são ignorados.
+
+* **Device Max for Live**: módulo **PRESET**, entre o DRIVE e o OUT.
+  * o menu de cima lista os 32 presets (`01 Init` … `32 Init`); escolher um carrega-o;
+  * **NAME**: o nome com que o próximo SAVE grava (mostra o nome do preset carregado);
+  * **SAVE TO**: escolher um preset nesse menu guarda lá o som actual, com o nome do campo NAME;
+  * uma linha de estado confirma cada LOADED / SAVED durante um momento.
+
+  Um Program Change carrega o preset e mostra-o no menu. O som muda logo, no thread de MIDI do Max, antes da nota:
+  as notas esperam 3 ms dentro do device, e o device declara esses 3 ms ao Live como latência, por isso a
+  compensação de atraso mantém o kick no tempo. Os knobs, menus e o nome acompanham uns ms depois. Os presets ficam
+  guardados com o Live Set (e nos presets `.adv` do device); o abrir/fechar do ENV não faz parte deles.
+  Os Program Changes não chegam ao plugin dentro do device (é o device que muda os seus controlos).
+* **Plugin VST3**: os slots são os programas do plugin (`Slot 01` … `Slot 32`, parâmetro `Current Program`).
+  Para guardar: escolhe o slot em `Save Slot` (1–32) e liga `Save Preset` (volta sozinho a off). Os slots gravados
+  ficam no estado do plugin, ou seja, com o projecto. O Program Change MIDI chega ao plugin pelo mapeamento MIDI do
+  VST3 (acrescentado ao DPF por `tools/patch_dpf.py`); depende de o host o usar.
+  Nota: ligar os programas mudou os IDs VST3 dos parâmetros (+1), por isso automação gravada no plugin VST3 sozinho
+  em sets antigos perde a ligação (o device não é afectado: endereça os parâmetros pelo nome).
+
+Os presets normais do host continuam a funcionar: no VST3 o formato é `.vstpreset`.
+
+## Nomes dos parâmetros
+O `vst~` do Max ignora, sem dar erro, nomes de parâmetros com mais de 12 caracteres. Por isso os nomes no plugin
+são curtos (`Trans Level`, `Filter Env`, `Pit A Curve`…) e o device traduz a partir dos nomes do Live.
+`python3 tools/check_param_names.py` confirma que todos os nomes enviados pelo device existem no plugin.
 
 ## Compilar
 
@@ -109,7 +135,8 @@ O header `plugins/KICK/EmbeddedSamples.hpp` é gerado de novo. Os samples são r
 
 ## Ficheiros
 * `plugins/KICK/KickDSP.hpp`: todo o áudio (envelopes, filtros, drive, voices). Não depende do DPF.
-* `plugins/KICK/KickPlugin.cpp`: invólucro DPF (parâmetros e MIDI).
+* `plugins/KICK/KickPlugin.cpp`: invólucro DPF (parâmetros, MIDI, programas e estado).
+* `plugins/KICK/KickPresets.hpp`: os 32 slots de preset (guardar, chamar, gravar no estado do plugin).
 * `tools/patch_dpf.py`: pequeno patch ao DPF que dá curva logarítmica/exponencial aos knobs (o DPF não o faz em VST3).
 * `tools/wav2header.py`: converte os WAVs num header C++.
 * `tools/render_test.cpp`: renderização offline para testes.

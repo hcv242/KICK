@@ -35,6 +35,8 @@ enum Param {   // same order as the Max for Live panel: left to right, top to bo
     pPAttack, pPDecay, pPAttackCurve, pPDecayCurve, pPitchDepth,
     // hidden (fixed in the device)
     pBellFreq, pBellQ,
+    // presets (plugin only, not part of a preset)
+    pSaveSlot, pSavePreset,
     kParamCount
 };
 
@@ -60,29 +62,29 @@ static const ParamInfo kParamInfo[kParamCount] = {
     { "kick_level",   "Kick Level",        "dB", -60, 6.0206f, 0, -1, false },  // amplitude taper: centre = 0 dB, top = x2
     { "kick_start",   "Kick Start",        "smp", 0, 6000, 0,    2, false },
     { "tune",         "Tune",              "st", -24, 24, 0,     0, false },
-    { "vel_sens",     "Velocity Sens",     "%",  0, 100, 50,     0, false },
-    { "pitch_track",  "Pitch Key Track",   "",   0, 1, 1,        0, true  },
+    { "vel_sens",     "Vel Sens",          "%",  0, 100, 50,     0, false },
+    { "pitch_track",  "Key Track",         "",   0, 1, 1,        0, true  },
     { "trigger_note", "Trigger Note",      "",   0, 127, 60,     0, true  },   // key track off: only this note plays (60 = C3 in Live)
     // TRANS
     { "transient",    "Transient",         "",   0, 7, 0,        0, true  },
-    { "trans_phase",  "Transient Phase",   "",   0, 1, 0,        0, true  },
-    { "trans_level",  "Transient Level",   "dB", -60, 0, -60,    -1, false },   // amplitude taper: centre = -6 dB
-    { "trans_tune",   "Transient Tune",    "st", -24, 24, 0,     0, false },
-    { "trans_route",  "Transient Insert",  "",   0, 2, 1,        0, true  },
+    { "trans_phase",  "Trans Phase",       "",   0, 1, 0,        0, true  },
+    { "trans_level",  "Trans Level",       "dB", -60, 0, -60,    -1, false },   // amplitude taper: centre = -6 dB
+    { "trans_tune",   "Trans Tune",        "st", -24, 24, 0,     0, false },
+    { "trans_route",  "Trans Insert",      "",   0, 2, 1,        0, true  },
     // FILTER
     { "filter_mode",  "Filter Mode",       "",   0, kFiltModeCount - 1, 0, 0, true },
     { "filter_slope", "Filter Slope",      "",   0, 1, 1,        0, true  },
     { "cutoff",       "Cutoff",            "Hz", 20, 20000, 20000, 1, false },
     { "resonance",    "Resonance",         "%",  0, 100, 0,      0, false },
     { "filter_drive", "Filter Drive",      "dB", 0, 24, 0,       0, false },
-    { "filter_env",   "Filter Env Amount", "st", 0, 96, 0,       0, false },
-    { "filter_vel",   "Filter Velocity",   "%",  0, 100, 0,      0, false },
-    { "filter_track", "Filter Key Track",  "%",  0, 100, 0,      0, false },
+    { "filter_env",   "Filter Env",        "st", 0, 96, 0,       0, false },
+    { "filter_vel",   "Filter Vel",        "%",  0, 100, 0,      0, false },
+    { "filter_track", "Filter Key",        "%",  0, 100, 0,      0, false },
     // DRIVE
     { "drive_type",   "Drive Type",        "",   0, 9, 0,        0, true  },
     { "drive",        "Drive",             "dB", 0, 36, 0,       0, false },
     { "drive_tone",   "Drive Tone",        "%",  -100, 100, 0,   0, false },   // darker .. flat (0) .. brighter
-    { "drive_route",  "Drive Position",    "",   0, 2, 0,        0, true  },
+    { "drive_route",  "Drive Pos",         "",   0, 2, 0,        0, true  },
     // OUT
     { "out_phase",    "Output Phase",      "",   0, 1, 0,        0, true  },
     { "output",       "Output",            "dB", -24, 12, 0,     0, false },
@@ -90,23 +92,29 @@ static const ParamInfo kParamInfo[kParamCount] = {
     // ENVELOPES: amp
     { "amp_attack",   "Amp Attack",        "ms", 0, 2000, 0.5f,  3, false },
     { "amp_decay",    "Amp Decay",         "ms", 1, 10000, 200,  3, false },
-    { "amp_a_curve",  "Amp Attack Curve",  "%",  -100, 100, 0,   0, false },
-    { "amp_d_curve",  "Amp Decay Curve",   "%",  -100, 100, -50, 0, false },
+    { "amp_a_curve",  "Amp A Curve",       "%",  -100, 100, 0,   0, false },
+    { "amp_d_curve",  "Amp D Curve",       "%",  -100, 100, -50, 0, false },
     // ENVELOPES: filter
-    { "fenv_attack",  "Filter Attack",     "ms", 0, 2000, 0.5f,  3, false },
-    { "fenv_decay",   "Filter Decay",      "ms", 1, 10000, 200,  3, false },
-    { "fenv_a_curve", "Filter Attack Curve","%", -100, 100, 0,   0, false },
-    { "fenv_d_curve", "Filter Decay Curve","%",  -100, 100, 50,  0, false },
+    { "fenv_attack",  "Flt Attack",        "ms", 0, 2000, 0.5f,  3, false },
+    { "fenv_decay",   "Flt Decay",         "ms", 1, 10000, 200,  3, false },
+    { "fenv_a_curve", "Flt A Curve",        "%", -100, 100, 0,   0, false },
+    { "fenv_d_curve", "Flt D Curve",       "%",  -100, 100, 50,  0, false },
     // ENVELOPES: pitch
-    { "penv_attack",  "Pitch Attack",      "ms", 0, 2000, 0,     3, false },
-    { "penv_decay",   "Pitch Decay",       "ms", 1, 5000, 150,   3, false },
-    { "penv_a_curve", "Pitch Attack Curve","%",  -100, 100, 0,   0, false },
-    { "penv_d_curve", "Pitch Decay Curve", "%",  -100, 100, 60,  0, false },
-    { "penv_depth",   "Pitch Env Depth",   "st", -48, 48, 0,     0, false },
+    { "penv_attack",  "Pit Attack",        "ms", 0, 2000, 0,     3, false },
+    { "penv_decay",   "Pit Decay",         "ms", 1, 5000, 150,   3, false },
+    { "penv_a_curve", "Pit A Curve",       "%",  -100, 100, 0,   0, false },
+    { "penv_d_curve", "Pit D Curve",       "%",  -100, 100, 60,  0, false },
+    { "penv_depth",   "Pitch Depth",       "st", -48, 48, 0,     0, false },
     // hidden (fixed in the device)
     { "bell_freq",    "Bell Freq",         "Hz", 20, 20000, 300, 1, false },
     { "bell_q",       "Bell Q",            "",   0.3f, 10, 1,    1, false },
+    // presets (plugin only, not part of a preset)
+    { "save_slot",    "Save Slot",         "",   1, 32, 1,       0, true  },   // preset slot Save Preset writes to
+    { "save_preset",  "Save Preset",       "",   0, 1, 0,        0, true  },   // trigger: store the sound in Save Slot
 };
+
+static constexpr int kPresetCount = 32;   // preset slots: MIDI program change 0..31 recalls slot 1..32
+static inline bool isPresetParam(int p) { return p != pSaveSlot && p != pSavePreset; }
 
 static const char* const kRouteNames[3] = { "Pre Amp Env", "Pre Filter", "Post Filter" };
 static const char* const kFilterModeNames[kFiltModeCount] = {
